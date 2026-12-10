@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BR 的个人主页</title>
+<style>
+  /* 1. 基础重置 */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 2. 全局布局与背景 */
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: #f4f6fb;
+    color: #111827;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: 
+      radial-gradient(800px circle at 50% -10%, rgba(139, 92, 246, 0.15), transparent 60%),
+      radial-gradient(600px circle at 10% 90%, rgba(59, 130, 246, 0.1), transparent 50%);
+  }
+
+  /* 3. 主容器 */
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 4. 头像 */
+  .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f9cff, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.35), inset 0 -4px 10px rgba(0,0,0,0.1);
+    user-select: none;
+    transition: transform 0.3s ease;
+  }
+  .avatar:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  /* 5. 文本区域 */
+  .header-text {
+    text-align: center;
+    margin-bottom: 45px;
+  }
+  .main-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .sub-title {
+    font-size: 15px;
+    color: #8b95a5;
+    line-height: 2.2; 
+    letter-spacing: 1px; 
+  }
+
+  /* 6. 按钮组 */
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+  }
+  .social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #374151;
+    font-size: 14.5px;
+    font-weight: 500;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+  }
+  .social svg {
+    width: 18px;
+    height: 18px;
+  }
+  .social:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border-color: #e5e7eb;
+    color: #111827;
+  }
+
+  /* 7. 页脚 */
+  footer {
+    position: absolute;
+    bottom: 30px;
+    color: #9ca3af;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  /* 8. 移动端自适应 */
+  @media (max-width: 480px) {
+    .avatar {
+      width: 96px;
+      height: 96px;
+      font-size: 42px;
+    }
+    .main-title {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .sub-title {
+      font-size: 13.5px;
+      line-height: 2;
+    }
+    .social {
+      padding: 10px 14px;
+      font-size: 13px;
+      flex: 1 1 40%; /* 手机端双列排布 */
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- 头像 -->
+  <div class="avatar">BR</div>
+
+  <!-- 简介 -->
+  <div class="header-text">
+    <h1 class="main-title">我是一个人</h1>
+    <p class="sub-title">
+      独立开发者 · 喜欢数字<br>
+      在 0 和 1 的逻辑里构建秩序
+    </p>
+  </div>
+
+  <!-- 按钮群 -->
+  <div class="socials">
+    
+    <!-- 网址导航 -->
+    <a class="social" href="https://123.188188.net" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      </svg>
+      网址导航
+    </a>
+
+    <!-- Telegram -->
+    <a class="social" href="https://t.me/x188188" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      Telegram
+    </a>
+    
+    <!-- Twitter / X -->
+    <a class="social" href="https://x.com/x188188" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Twitter / X
+    </a>
+    
+    <!-- 抖音 (国内版) -->
+    <a class="social" href="https://v.douyin.com/0mhPK8iHjQg/" target="_blank" rel="noopener">
+      <!-- 使用了标准的音符 SVG -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      抖音
+    </a>
+
+    <!-- TikTok (海外版) -->
+    <a class="social" href="https://www.tiktok.com/" target="_blank" rel="noopener">
+      <!-- 修复：换回了最标准、完美的 TikTok 官方音符路径 -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      TikTok
+    </a>
+
+    <!-- 小红书 -->
+    <a class="social" href="https://xhslink.com/o/8xWKFv5Azbc" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/>
+      </svg>
+      小红书
+    </a>
+
+    <!-- 邮箱 -->
+    <a class="social" href="mailto:br@188188.net">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.4-.5L12 10.6 19.6 5H4.4zM20 6.9l-7.4 5.4a1 1 0 0 1-1.2 0L4 6.9v11.6c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V6.9z"/></svg>
+      邮箱
+    </a>
+
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer>© 保持热爱</footer>
+
+</body>
+</html>
